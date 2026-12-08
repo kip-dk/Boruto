@@ -863,6 +863,13 @@ export class XrmContextService implements ChangeManager {
     return next;
   }
 
+  getSavePayload(property: Entity, instance: Entity): any {
+    if (instance.id == null || instance.id == undefined || instance.id.length == 0) {
+      return this.getCreatePayload(property, instance);
+    }
+    return this.getUpdatePayload(property, instance);
+  }
+
   hasChanges(prototype: Entity, instance: Entity): boolean
   hasChanges(prototype: Entity, instance: Entity, deletedReferenceAsEmptyGuid: boolean): boolean
   hasChanges(prototype: Entity, instance: Entity, deletedReferenceAsEmptyGuid: boolean = false): boolean {
