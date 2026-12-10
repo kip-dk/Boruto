@@ -270,6 +270,8 @@ namespace Boruto.Tools
                 }
                 keyService.SaveKey(settings[0], settings[1]);
                 secService.Encrypt(settings[0], "conn.txt", settings[2]);
+
+                Console.WriteLine($"Added key: {settings[0] }");
             }
         }
 

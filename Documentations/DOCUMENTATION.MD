@@ -1,6 +1,6 @@
 # Boruto.Dataverse.Plugin
 
-## updated: 2026-11-17 08:25
+## updated: 2026-12-10 09:10
 
 1. Build plugin for dataverse using SOLID software princips
 1. Keep you plugin registration in dataverse in sync. with your code, using a simple plugin self-deployment solution
@@ -447,6 +447,7 @@ The Kipon.Solid.Plugin and the Boruto plugin frameworks has a lot of similaritie
 ## Changelog
 *********************************************************************************************************************************************************
 ### NET 4.8
+### 2.0.0.6 same .. but with console write of keynames created
 ### 2.0.0.5 Boruto.Tools.Tool.SaveConnectionSettings - simple tool to save one or more connection string locally entrypted each line: NAME|PASSWORD|VALUE
 ### 2.0.0.4 same .. but now it works :-)
 ### 2.0.0.3 tool save-key can now take the content to be entrypted from C:\Temp\{{name}}.txt.  Remember to hard-delete the file in temp after.
