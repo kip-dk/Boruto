@@ -11,6 +11,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 
 namespace Boruto.Tools
@@ -246,6 +247,29 @@ namespace Boruto.Tools
                     File.WriteAllLines(file, lines, Encoding.UTF8);
                     Console.WriteLine($"Fixed: {Path.GetFileName(file)}");
                 }
+            }
+        }
+
+        public static void SaveConnectionSettings(string filename)
+        {
+            if (!File.Exists(filename))
+            {
+                throw new FileNotFoundException(filename);
+            }
+
+            var rows = System.IO.File.ReadAllLines(filename).Where(r => !string.IsNullOrWhiteSpace(r)).ToArray();
+            var keyService = new Boruto.Implementations.Services.SecurityService();
+            var secService = new Boruto.Implementations.Services.SecurityService();
+
+            foreach (var row in rows)
+            {
+                var settings = row.Split('|');
+                if (settings.Length != 3)
+                {
+                    throw new FormatException($"Expected format key|secret|value");
+                }
+                keyService.SaveKey(settings[0], settings[1]);
+                secService.Encrypt(settings[0], "conn.txt", settings[2]);
             }
         }
 

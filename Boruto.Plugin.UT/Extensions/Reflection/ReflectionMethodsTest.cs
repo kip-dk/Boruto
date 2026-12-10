@@ -65,28 +65,28 @@ namespace Boruto.Plugin.UT.Extensions.Reflection
                 var method = typeof(Boruto.Plugin.Example.Plugins.bor_demoviews.bor_demoviewsPlugin).GetMethods().Where(r => r.Name == "OnCreate").Single();
                 var types = method.ResolveEntityTypes(Boruto.Plugin.UT.Consts.PluginLibs);
                 Assert.AreEqual(1, types.Length);
-                Assert.AreEqual(types[0], typeof(Entities.bor_demoviews));
+                Assert.AreEqual(typeof(Entities.bor_demoviews), types[0]);
             }
 
             {
                 var method = typeof(Boruto.Plugin.Example.Plugins.bor_demoviews.bor_demoviewsPlugin).GetMethods().Where(r => r.Name == "OnUpdate").Single();
                 var types = method.ResolveEntityTypes(Boruto.Plugin.UT.Consts.PluginLibs);
                 Assert.AreEqual(1, types.Length);
-                Assert.AreEqual(types[0], typeof(Entities.bor_demoviews));
+                Assert.AreEqual(typeof(Entities.bor_demoviews), types[0]);
             }
 
             {
                 var method = typeof(Boruto.Plugin.Example.Plugins.bor_demoviews.bor_demoviewsPlugin).GetMethods().Where(r => r.Name == "OnRetrieve").Single();
                 var types = method.ResolveEntityTypes(Boruto.Plugin.UT.Consts.PluginLibs);
                 Assert.AreEqual(1, types.Length);
-                Assert.AreEqual(types[0], typeof(Entities.bor_demoviews));
+                Assert.AreEqual(typeof(Entities.bor_demoviews), types[0]);
             }
 
             {
                 var method = typeof(Boruto.Plugin.Example.Plugins.bor_demoviews.bor_demoviewsPlugin).GetMethods().Where(r => r.Name == "OnRetrieveMultiple").Single();
                 var types = method.ResolveEntityTypes(Boruto.Plugin.UT.Consts.PluginLibs);
                 Assert.AreEqual(1, types.Length);
-                Assert.AreEqual(types[0], typeof(Entities.bor_demoviews));
+                Assert.AreEqual(typeof(Entities.bor_demoviews), types[0]);
             }
         }
 
