@@ -17,7 +17,7 @@ namespace Boruto.Plugin.UT.Tests
 
             Assert.IsTrue(type.IsInterface && type.IsGenericType && type.FullName.StartsWith("Boruto.IRepository"));
 
-            Assert.AreEqual(type.GenericTypeArguments[0], typeof(Entities.Account)); 
+            Assert.AreEqual(typeof(Entities.Account), type.GenericTypeArguments[0]); 
         }
     }
 }

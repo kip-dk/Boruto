@@ -275,6 +275,12 @@ namespace Boruto.Tools
             }
         }
 
+        public static void PacAuth(string connectionstring)
+        {
+            var pc = new PacRunner();
+            pc.PacConnect(connectionstring);
+        }
+
         [DataContract]
         internal class BuilderSettings
         {

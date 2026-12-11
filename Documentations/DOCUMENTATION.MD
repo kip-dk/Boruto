@@ -447,6 +447,7 @@ The Kipon.Solid.Plugin and the Boruto plugin frameworks has a lot of similaritie
 ## Changelog
 *********************************************************************************************************************************************************
 ### NET 4.8
+### 2.0.0.7 Boruto.Tools.Tool.PacAuth method that can set pac account with connection string from saved key=, and registre current conn
 ### 2.0.0.6 same .. but with console write of keynames created
 ### 2.0.0.5 Boruto.Tools.Tool.SaveConnectionSettings - simple tool to save one or more connection string locally entrypted each line: NAME|PASSWORD|VALUE
 ### 2.0.0.4 same .. but now it works :-)
