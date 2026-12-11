@@ -28,8 +28,7 @@ namespace Boruto.Tools
 
             RunPac("auth clear");
 
-            RunPac($"auth create --name \"{name}\" " +
-                   $"--connectionString \"{connectionString.ResolveConnectionString()}\"");
+            RunPac($"auth create --name \"{name}\" --environment {connectionString.ResolveConnectionString()}");
 
             RunPac("auth list");
             System.IO.File.WriteAllText(PAC_FILE, connectionString);
@@ -38,10 +37,16 @@ namespace Boruto.Tools
         private void RunPac(string arguments)
         {
             var pac = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                ".dotnet",
-                "tools",
-                "pac.exe");
+                Environment.GetFolderPath(
+                    Environment.SpecialFolder.LocalApplicationData),
+                "Microsoft",
+                "PowerAppsCLI",
+                "pac.launcher.exe");
+
+            if (!File.Exists(pac))
+            {
+                throw new FileNotFoundException("PAC CLI not found", pac);
+            }
 
             var info = new ProcessStartInfo
             {

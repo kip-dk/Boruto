@@ -96,6 +96,11 @@ namespace Bor
                             Console.WriteLine($"Fandt: { conn }");
                             break;
                         }
+                    case "setauth":
+                        {
+                            Boruto.Tools.Tool.PacAuth("key=BORUTOPAC");
+                            break;
+                        }
                     default:
                         {
                             ICmd cmd = null;
