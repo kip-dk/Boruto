@@ -37,9 +37,15 @@ namespace Boruto.Tools
 
         private void RunPac(string arguments)
         {
+            var pac = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                ".dotnet",
+                "tools",
+                "pac.exe");
+
             var info = new ProcessStartInfo
             {
-                FileName = "pac",
+                FileName = pac,
                 Arguments = arguments,
                 UseShellExecute = false,
                 CreateNoWindow = false
