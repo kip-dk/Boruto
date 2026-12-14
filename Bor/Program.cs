@@ -104,10 +104,30 @@ namespace Bor
                         }
                     case "resolvens":
                         {
-                            Console.WriteLine("Attach debugger and press enter");
-                            Console.ReadLine();
                             var result = "ns=UNDEV".ResolveConnectionString();
                             Console.WriteLine($"Result: { result }" );
+                            break;
+                        }
+                    case "resolve":
+                        {
+                            var result = "key=UNDEV".ResolveConnectionString();
+                            Console.WriteLine($"Result: {result}");
+                            break;
+                        }
+                    case "saveconnectionstrings":
+                    {
+                            Console.Write($"Please provide filename: ");
+                            var file = Console.ReadLine();
+                            Boruto.Tools.Tool.SaveConnectionSettings(file);
+
+                            break;
+                    }
+                    case "savensconnectionstrings":
+                        {
+                            Console.Write($"Please provide filename: ");
+                            var file = Console.ReadLine();
+                            Boruto.Tools.Tool.SaveNSConnectionSettings(file);
+
                             break;
                         }
                     default:
