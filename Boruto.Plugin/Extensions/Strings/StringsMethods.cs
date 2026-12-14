@@ -76,6 +76,13 @@ namespace Boruto.Extensions.Strings
                 var name = value.Substring(4).Trim();
                 return service.Decrypt(name, "conn.txt");
             }
+
+            if (!string.IsNullOrEmpty(value) && value.StartsWith("ns="))
+            {
+                var service = new Implementations.Services.SecurityNSService();
+                var name = value.Substring(3).Trim();
+                return service.Decrypt(name, "conn.txt");
+            }
             return value;
         }
     }

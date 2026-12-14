@@ -258,7 +258,6 @@ namespace Boruto.Tools
             }
 
             var rows = System.IO.File.ReadAllLines(filename).Where(r => !string.IsNullOrWhiteSpace(r)).ToArray();
-            var keyService = new Boruto.Implementations.Services.SecurityService();
             var secService = new Boruto.Implementations.Services.SecurityService();
 
             foreach (var row in rows)
@@ -271,10 +270,37 @@ namespace Boruto.Tools
 
                 var conn = settings.Length == 3 ? settings[0] : string.Join("|",settings.Skip(2));
 
-                keyService.SaveKey(settings[0], settings[1]);
+                secService.SaveKey(settings[0], settings[1]);
                 secService.Encrypt(settings[0], "conn.txt", conn);
 
                 Console.WriteLine($"Added key: {settings[0] }");
+            }
+        }
+
+        public static void SaveNSConnectionSettings(string filename)
+        {
+            if (!File.Exists(filename))
+            {
+                throw new FileNotFoundException(filename);
+            }
+
+            var rows = System.IO.File.ReadAllLines(filename).Where(r => !string.IsNullOrWhiteSpace(r)).ToArray();
+            var secService = new Boruto.Implementations.Services.SecurityNSService();
+
+            foreach (var row in rows)
+            {
+                var settings = row.Split('|');
+                if (settings.Length < 3)
+                {
+                    throw new FormatException($"Expected format key|secret|value");
+                }
+
+                var conn = settings.Length == 3 ? settings[0] : string.Join("|", settings.Skip(2));
+
+                secService.SaveKey(settings[0], settings[1]);
+                secService.Encrypt(settings[0], "conn.txt", conn);
+
+                Console.WriteLine($"Added key: {settings[0]}");
             }
         }
 
