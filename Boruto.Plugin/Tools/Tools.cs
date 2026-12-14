@@ -268,7 +268,7 @@ namespace Boruto.Tools
                     throw new FormatException($"Expected format key|secret|value");
                 }
 
-                var conn = settings.Length == 3 ? settings[0] : string.Join("|",settings.Skip(2));
+                var conn = settings.Length == 3 ? settings[2] : string.Join("|",settings.Skip(2));
 
                 secService.SaveKey(settings[0], settings[1]);
                 secService.Encrypt(settings[0], "conn.txt", conn);
@@ -295,7 +295,7 @@ namespace Boruto.Tools
                     throw new FormatException($"Expected format key|secret|value");
                 }
 
-                var conn = settings.Length == 3 ? settings[0] : string.Join("|", settings.Skip(2));
+                var conn = settings.Length == 3 ? settings[2] : string.Join("|", settings.Skip(2));
 
                 secService.SaveKey(settings[0], settings[1]);
                 secService.Encrypt(settings[0], "conn.txt", conn);

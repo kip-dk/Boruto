@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Boruto.Extensions.Strings;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition.Hosting;
 using System.Drawing;
@@ -99,6 +100,14 @@ namespace Bor
                     case "setauth":
                         {
                             Boruto.Tools.Tool.PacAuth("key=BORUTOPAC");
+                            break;
+                        }
+                    case "resolvens":
+                        {
+                            Console.WriteLine("Attach debugger and press enter");
+                            Console.ReadLine();
+                            var result = "ns=UNDEV".ResolveConnectionString();
+                            Console.WriteLine($"Result: { result }" );
                             break;
                         }
                     default:

@@ -1,6 +1,6 @@
 # Boruto.Dataverse.Plugin
 
-## updated: 2026-12-14 15:05
+## updated: 2026-12-14 17:10
 
 1. Build plugin for dataverse using SOLID software princips
 1. Keep you plugin registration in dataverse in sync. with your code, using a simple plugin self-deployment solution
@@ -447,6 +447,7 @@ The Kipon.Solid.Plugin and the Boruto plugin frameworks has a lot of similaritie
 ## Changelog
 *********************************************************************************************************************************************************
 ### NET 4.8
+### 2.0.0.12 fixed save correct connection string
 ### 2.0.0.11 support for conn key saved under NetworkService   use ns=XXX instead of key=XXX in connectionstring.
 ### 2.0.0.10 same ... now 3 value in key can contain | (connectionstring might have this)  key and password CANNOT.
 ### 2.0.0.9 same... 3. time is the lucky one
