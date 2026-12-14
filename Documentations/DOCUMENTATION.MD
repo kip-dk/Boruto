@@ -1,6 +1,6 @@
 # Boruto.Dataverse.Plugin
 
-## updated: 2026-12-11 15:10
+## updated: 2026-12-14 12:30
 
 1. Build plugin for dataverse using SOLID software princips
 1. Keep you plugin registration in dataverse in sync. with your code, using a simple plugin self-deployment solution
@@ -447,6 +447,7 @@ The Kipon.Solid.Plugin and the Boruto plugin frameworks has a lot of similaritie
 ## Changelog
 *********************************************************************************************************************************************************
 ### NET 4.8
+### 2.0.0.10 same ... now 3 value in key can contain | (connectionstring might have this)  key and password CANNOT.
 ### 2.0.0.9 same... 3. time is the lucky one
 ### 2.0.0.8 same... second round is always best
 ### 2.0.0.7 Boruto.Tools.Tool.PacAuth method that can set pac account with connection string from saved key=, and registre current conn

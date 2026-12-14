@@ -264,12 +264,15 @@ namespace Boruto.Tools
             foreach (var row in rows)
             {
                 var settings = row.Split('|');
-                if (settings.Length != 3)
+                if (settings.Length < 3)
                 {
                     throw new FormatException($"Expected format key|secret|value");
                 }
+
+                var conn = settings.Length == 3 ? settings[0] : string.Join("|",settings.Skip(2));
+
                 keyService.SaveKey(settings[0], settings[1]);
-                secService.Encrypt(settings[0], "conn.txt", settings[2]);
+                secService.Encrypt(settings[0], "conn.txt", conn);
 
                 Console.WriteLine($"Added key: {settings[0] }");
             }
