@@ -216,7 +216,7 @@
     }
     @let ti = toolIcon();
     @if (!disabled() && ti && ti.length > 0) {
-        <mat-icon class="toolicon" fontSet="material-symbols-outlined" (click)="toolClicked($event)">{{ ti }}</mat-icon>
+        <mat-icon class="toolicon" [title]="toolTitle()" fontSet="material-symbols-outlined" (click)="toolClicked($event)">{{ ti }}</mat-icon>
     }
 
     @if (!ti && !disabled() && nullable()) {

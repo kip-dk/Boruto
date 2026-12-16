@@ -186,6 +186,7 @@ export class XrmuiInput implements OnDestroy {
 
   toolIcon = input<string | null>(null);
   toolClick = output<void>();
+  toolTitle = input<string>('');
 
   numberoflines = input(1);
   maxlength = input<number | null>(null);
