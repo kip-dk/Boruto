@@ -3,35 +3,32 @@ import { Entity } from "./entity.model";
 
 
 export class FetchEntity {
-  constructor(name: string, entityPrototype: Entity, attributes?: string[], condition?: Condition, linkedentities?: Link[], parent?: FetchEntity) {
+  constructor(name: string, entityPrototype: Entity, alias?: string, attributes?: string[], condition?: Condition, linkedentities?: Link[], parent?: FetchEntity) {
     this.name = name;
     this.entityPrototype = entityPrototype;
     this.attributes = attributes;
-    this.condition = condition;
-    this.attributes = attributes;
+    this.condition = condition ?? new Condition();
     this.parent = parent;
-    this.linkedentities = linkedentities;
-
+    this.linkedentities = linkedentities ?? [];
+    this.alias = alias;
   }
 
-  name: string;
-  entityPrototype: Entity;
-  attributes?: string[];
-  condition?: Condition;
-  linkedentities?: Link[];
-  parent?: FetchEntity;
+  readonly name: string;
+  readonly entityPrototype: Entity;
+  readonly attributes?: string[];
+  readonly condition: Condition;
+  readonly linkedentities: Link[];
+  readonly parent?: FetchEntity;
+  readonly alias?: string;
 
   link(prototype: Entity, property: string, condition?: Condition, attributes?: string[]): FetchEntity {
-    var res = new FetchEntity(prototype._logicalName, prototype, attributes, condition);
-    res.entityPrototype = prototype;
-    res.name = prototype._logicalName;
-    res.condition = condition;
-    res.attributes = attributes
-    res.parent = this;
+    var res = new FetchEntity(prototype._logicalName, prototype, undefined, attributes, condition, undefined, this);
+    //res.entityPrototype = prototype;
+    //res.name = prototype._logicalName;
+    //res.condition = condition;
+    //res.attributes = attributes
+    //res.parent = this;
 
-    if (this.linkedentities == null) {
-      this.linkedentities = [];
-    }
 
     var next = new Link(this.name, property, "inner", property, res);
     this.linkedentities.push(next);
@@ -39,12 +36,7 @@ export class FetchEntity {
   }
 
   innerjoin(prototype: Entity, alias: string, from: string, property: string, condition?: Condition, attributes?: string[]): FetchEntity {
-    var res = new FetchEntity(prototype._logicalName, prototype, attributes, condition);
-    res.parent = this;
-
-    if (this.linkedentities == null) {
-      this.linkedentities = [];
-    }
+    var res = new FetchEntity(prototype._logicalName, prototype, alias, attributes, condition, undefined, this);
     var next = new Link(from, alias, "inner", property, res);
 
     this.linkedentities.push(next);
@@ -52,12 +44,7 @@ export class FetchEntity {
   }
 
   outerjoin(prototype: Entity, alias: string, from: string, property: string, condition?: Condition, attributes?: string[]): FetchEntity {
-    var res = new FetchEntity(prototype._logicalName, prototype, attributes, condition);
-    res.parent = this;
-
-    if (this.linkedentities == null) {
-      this.linkedentities = [];
-    }
+    var res = new FetchEntity(prototype._logicalName, prototype, alias,attributes, condition, undefined, this);
 
     var next = new Link(from, alias, "outer", property, res);
 
@@ -96,10 +83,10 @@ export class Link {
     this.to = to;
     this.entity = entity;
   }
-  from: string;
-  alias: string;
-  type: string;
-  to: string;
+  readonly from: string;
+  readonly alias: string;
+  readonly type: string;
+  readonly to: string;
 
   entity: FetchEntity;
 
@@ -166,16 +153,20 @@ export class Fetchxml {
   private sorts: Fetchsort[] = [];
 
   constructor(prototype: Entity, condition: Condition) {
-    this.root = new FetchEntity(prototype._logicalName, prototype, [], condition);
-    this.root.entityPrototype = prototype;
+    this.root = new FetchEntity(prototype._logicalName, prototype, undefined, prototype.columns(false), condition);
+    //this.root.entityPrototype = prototype;
     this.keyname = prototype._keyName;
-    this.root.name = prototype._logicalName;
-    this.root.condition = condition;
-    this.root.attributes = prototype.columns(false);
+    //this.root.name = prototype._logicalName;
+    //this.root.condition = condition;
+    //this.root.attributes = prototype.columns(false);
   }
 
   entity(): FetchEntity {
     return this.root;
+  }
+
+  condition(): Condition {
+    return this.root.condition;
   }
 
   sort(attribname: string, descending?: boolean): void {
