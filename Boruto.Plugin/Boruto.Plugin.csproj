@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PowerAppsTargetsPath>$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps</PowerAppsTargetsPath>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>Boruto.Plugin.snk</AssemblyOriginatorKeyFile>
+    <AssemblyVersion>2.0.0.17</AssemblyVersion>
+    <FileVersion>2.0.0.17</FileVersion>
+    <ProjectTypeGuids>{4C25E9B5-9FA6-436c-8E19-B395D2A65FAF};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+  </PropertyGroup>
+
+  <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Plugin.props" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Plugin.props')" />
+
+  <!--
+    NuGet pack and restore as MSBuild targets reference:
+    https://docs.microsoft.com/en-us/nuget/reference/msbuild-targets
+  -->
+  <PropertyGroup>
+    <PackageId>Boruto.Dataverse.Plugin</PackageId>
+    <Version>$(FileVersion)</Version>
+    <Authors>Kjeld Ingemann Poulsen</Authors>
+    <Company>Kipon ApS</Company>
+    <Description>This is a base library for building Dataverse plugin using the software princip for SOLID, it is a "reinvention" of the Kipon Solid Plguin framework, but it only target online solutions and has been simplified to use standard tools such as pac as much as possible. </Description>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <RootNamespace>Boruto</RootNamespace>
+    <Copyright>Kipon ApS, 2026</Copyright>
+    <Title>Boruto Dataverse plugin - building plugins as SOLID</Title>
+    <RepositoryUrl>https://github.com/kip-dk/Boruto.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dynamics 365;dataverse;plugin;solid;</PackageTags>
+    <PackageReleaseNotes>endofday and endofyear date extensions added 999 as milliseconds, causing dataverse to round up to next day</PackageReleaseNotes>
+    <PackAsTool>False</PackAsTool>
+    <ToolCommandName>boruto.plugin</ToolCommandName>
+    <PackageReadmeFile>DOCUMENTATION.MD</PackageReadmeFile>
+    <PackageIcon>cow.png</PackageIcon>
+    <PackageProjectUrl>https://kipon.dk/borutoplugin</PackageProjectUrl>
+    <Product>Boruto Dataverse plugin</Product>
+    <PackageLicenseFile>License.md</PackageLicenseFile>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Deployment\Entities\Uow\**" />
+    <EmbeddedResource Remove="Deployment\Entities\Uow\**" />
+    <None Remove="Deployment\Entities\Uow\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Deployment\Entities\ServiceContext.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.*" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.PowerApps.MSBuild.Plugin" Version="1.*" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.*" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Documentations\cow.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\Documentations\DOCUMENTATION.MD">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\Documentations\License.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\System.IO.Compression.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Plugin.targets" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Plugin.targets')" />
+</Project>

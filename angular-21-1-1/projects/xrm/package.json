@@ -1,0 +1,13 @@
+{
+  "name": "boruto-xrmservice",
+  "version": "2.22.11",
+  "peerDependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@types/xrm": "^9.0.88"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

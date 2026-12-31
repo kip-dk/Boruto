@@ -1,0 +1,43 @@
+ko-header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transition: opacity 1s;
+    overflow: hidden;
+    border: none;
+}
+
+ko-header.warning {
+    background-color: #FFF19D;
+    border: none;
+}
+
+ko-header:before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    height: 100%;
+}
+
+ko-header > div {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 15px;
+  margin-right: 15px;
+  font-size: large;
+  width: calc(100% - 30px);
+}
+
+ko-header > div.left {
+  text-align: left;
+}
+
+ko-header div.right {
+  text-align: right;
+}
+
+ko-header div.center {
+  text-align: center;
+}

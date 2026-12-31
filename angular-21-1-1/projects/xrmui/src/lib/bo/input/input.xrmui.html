@@ -1,0 +1,303 @@
+<div class="boruto-ui">
+@if (label() != '' && label().length > 0 && shortLabel() != 'above') {
+<div class="label" [ngClass]="{ short: shortLabel() == true }" (click)="focusMe($event)">{{ label() }}</div>
+}
+@if ((label() != '' || type() == 'number') && showlock()) {
+<div class="locked">
+    @if (required() && shortLabel() != 'above') {
+    <div style="display: inline-block;height: 10px;color: red; position:  relative; top: -8px; right: 0">*</div>
+    }
+    @if (disabled()) {
+    <mat-icon fontSet="material-symbols-outlined">lock</mat-icon>
+    }
+</div>
+}
+<div class="input" 
+    [ngClass]="{ focus: hasfocus(), multi: ismultible(), error: error(), textarea: numberoflines() > 1, labelabove: shortLabel() == 'above', toolicon: hasToolIcon() }" 
+    (mouseover)="isover.set(true)"
+    (mouseleave)="isover.set(false)"
+    (click)="focusMe($event, true)">
+    @if (shortLabel() == 'above' && label() != '') {
+        <div class="label-above">
+            {{ label() }}
+            @if (required()) {<span style="color: red">&nbsp;*</span>}
+        </div>
+    }
+    @if (type() === 'file') {
+        <input
+        [id]="inputid()"
+        [name]="name()"
+        #inputfield 
+        [ngClass]="inputclasses()"
+        type="file"
+        [disabled]="disabled()" 
+        [placeholder]="placeholder()" 
+        (focus)="onFocus()" 
+        (blur)="onBlur()"
+        [accept]="acceptFileTypes()"
+        [multiple]="multiFiles()"
+        (change)="doUploadFiles($event)"
+        />
+    }
+    @if (numberoflines() == 1 && validate() != 'date' && validate() != 'checkbox' && !isselect() && type() !== 'file' && validate() != 'email') {
+    <input
+        [id]="inputid()"
+        [name]="name()"
+        #inputfield 
+        autocomplete="off"
+        [ngClass]="inputclasses()"
+        [type]="type() != 'password'? 'text' : 'password'"
+        [disabled]="disabled()" 
+        [placeholder]="placeholder()" 
+        [(ngModel)]="shadowValue" 
+        (ngModelChange)="onValueChanged()" 
+        (focus)="onFocus()" 
+        (blur)="onBlur()"
+        (keydown.arrowdown)="ondown($event)"
+        (keydown.arrowup)="onup($event)"
+        (keydown.enter)="onenter($event)"
+        (keydown.esc)="onesc($event)"
+        (keydown)="onkeydown($event)"
+        [maxlength]="maxlength()"/>
+    }
+    @if (validate() == 'email') {
+    <input
+        [id]="inputid()"
+        [name]="name()"
+        #inputfield 
+        autocomplete="off"
+        [ngClass]="inputclasses()"
+        type="email"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        [disabled]="disabled()" 
+        [placeholder]="placeholder()" 
+        [(ngModel)]="shadowValue" 
+        (ngModelChange)="onValueChanged()" 
+        (focus)="onFocus()" 
+        (blur)="onBlur()"
+        (keydown.arrowdown)="ondown($event)"
+        (keydown.arrowup)="onup($event)"
+        (keydown.enter)="onenter($event)"
+        (keydown.esc)="onesc($event)"
+        (keydown)="onkeydown($event)"
+        [maxlength]="maxlength()"/>
+    }
+    @if (validate() == 'checkbox') {
+        <div class="checkbox">
+        <input
+            [id]="inputid()"
+            [name]="name()"
+            type="checkbox"
+            class="text checkbox"
+            [(ngModel)]="shadowBool"
+            [disabled]="disabled()"
+            (ngModelChange)="onCheckboxToggle()" 
+            (focus)="onFocus()" 
+            (blur)="onBlurCheckbox()"
+         />
+         </div>
+    }
+    @if (numberoflines() == 1 && validate() == 'date' && !isselect() && type() !== 'file') {
+        <input
+        [id]="inputid()"
+        [name]="name()"
+        #datefield
+        class="text datepicker"
+         [matDatepicker]="picker"
+         [value]="shadowDate()"
+         (dateChange)="pickDate($event)"
+         [disabled]="disabled()" 
+         [placeholder]="placeholder()" 
+        (focus)="onFocus()"
+        (blur)="onBlurDate()"/>
+        @if (!disabled()) {
+        <mat-icon 
+            class="calendar-icon" 
+            fontSet="material-symbols-outlined"
+            (click)="picker.open()">calendar_month</mat-icon>
+        }
+        <mat-datepicker #picker></mat-datepicker>
+    }
+    @if (numberoflines() > 1 && !isselect() && type() !== 'file') {
+        <textarea
+            [id]="inputid()"
+            [name]="name()"
+            #textareafield
+            [maxlength]="maxlength()"
+            [rows]="numberoflines()"
+            [disabled]="disabled()" 
+            [placeholder]="placeholder()" 
+            [(ngModel)]="shadowValue" 
+            [ngClass]="{ noresize: !resizeable() }"
+            (ngModelChange)="onValueChanged()" 
+            (focus)="onFocus()" 
+            (blur)="onBlur()"></textarea>
+    }
+    @let options = selectable();
+    @if (options && options.length > 0 && !ismultible() && type() !== 'file') {
+        <button 
+        #inputfield 
+        [id]="inputid()"
+        [name]="name()"
+        (click)="openSelect()"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+        [disabled]="disabled()"
+        class="optionsetbutton"
+        [ngClass]="{ grayed: selected() === undefined }"
+        (keydown.arrowdown)="ondown($event)"
+        (keydown.arrowup)="onup($event)"
+        (keydown.enter)="onenter($event)"
+        (keydown.esc)="onesc($event)"
+        (keydown)="onkeydown($event)">
+        <div class="bo-grid-rows">
+            <div class="bo-row">
+                <div class=bo-grid-columns>
+                    <div class="bo-column">{{ selected()?.name ?? '--select--' }}</div>
+                    @if (!disabled()) {
+                        <div class="bo-column bo-fixed" style="--bo-fixed-size: 25  px; margin-top: -2px;position: relative;">
+                            @if (selected() === undefined || !nullable()) {
+                                <xrmui-icon icon="keyboard_arrow_down" type="font" style="color: gray"></xrmui-icon>
+                            }
+                            @if (selected() !== undefined && nullable()) {
+                                <xrmui-icon icon="close_small" type="font" style="color: gray; cursor: pointer" (click)="clearSelect($event)"></xrmui-icon>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        </button>
+    }
+    @if (options && options.length > 0 && ismultible() && type() !== 'file') {
+        <div style="display: flex; flex-direction: row;">
+        <div style="flex-grow: 1;">
+            <div class="multi-select">
+                @let optionsselected = multiselected()!;
+                @for (ms of optionsselected; track ms.id; let ix = $index) {
+                    <div class="multi-select-item" [ngClass]="{ over: isover() && !showitems() }">@if(ix>0 && (!isover() || showitems())) {, }
+                        <button tabindex="-1" (click)="removeMultiSelected($event, ms)">
+                        @if (ms.icon && ms.icon.length > 0) {
+                            <span class="material-symbols-outlined" style="font-size: small; position: relative; top: 3px">{{ ms.icon }}</span>
+                        }
+                        {{ ms.name }}
+                        @if (isover() && !showitems() && !disabled() && nullable()) {
+                            <span class="material-symbols-outlined" style="font-size: small; position: relative; top: 3px">close_small</span>
+                        }
+                        </button>
+                    </div>
+                }
+            </div>
+            <div style="height: 2px" class="multi-select-input">
+                <input 
+                    #inputfield 
+                    readonly
+                    [id]="inputid()"
+                    [name]="name()"
+                    (click)="openSelect()"
+                    (focus)="onFocus()"
+                    (blur)="onBlur()"
+                    [disabled]="disabled()"
+                    (keydown.arrowdown)="ondown($event)"
+                    (keydown.arrowup)="onup($event)"
+                    (keydown.enter)="onenter($event)"
+                    (keydown.esc)="onesc($event)"
+                    (keydown.backspace)="onbackspace($event)"
+                    (keydown)="onkeydown($event)"
+                    />
+            </div>
+        </div>
+        @if (!disabled()) {
+            <div style="max-width: 25px; max-width: 25px; width: 25px; margin-right: 5px;margin-top: 5px; cursor: pointer;">
+                <xrmui-icon icon="keyboard_arrow_down" type="font" style="color: gray"></xrmui-icon>
+            </div>
+        }
+        </div>
+    }
+    @let ti = toolIcon();
+    @if (!disabled() && ti && ti.length > 0) {
+        <mat-icon class="toolicon" [title]="toolTitle()" fontSet="material-symbols-outlined" (click)="toolClicked($event)">{{ ti }}</mat-icon>
+    }
+
+    @if (!ti && !disabled() && nullable()) {
+        @let er = entityreference();
+        @if (er && autocomplete() !== null && er.id$() && nullable()) {
+            <mat-icon class="toolicon" fontSet="material-symbols-outlined" (click)="clearReference($event)">close_small</mat-icon>
+        }
+    }
+
+</div>
+
+@if (label() == '' && type() != 'number' && showlock()) {
+    <div class="locked" style="text-align: left;">
+        @if (disabled()) {
+            <mat-icon fontSet="material-symbols-outlined">lock</mat-icon>
+        }
+    </div>
+}
+
+@if (info()) {<div class="info" [title]="info()"><mat-icon class="info">info</mat-icon></div>}
+</div>
+
+<ng-template #suggestionsTemplate>
+    <div class="boruto-ui autocomplete">
+        <div class="autocomplete" [ngClass]="{ nolabel: (!label() || label().length == 0 || shortLabel() == 'above'), shortLabel: shortLabel() == true, notdark: notdark() }">
+            @if (itemlist().length == 0) {
+            <div class="element"><div class="item">Ingen fundet</div></div>
+            }
+            @for (elm of itemlist(); track elm) {
+            <div #option class="element" [ngClass]="{ current: current == elm, selectable: !elm.disabled }" (click)="select($event, elm)">
+                @if (elm.icon && elm.icon.length > 0) {
+                    <div class="icon" style="min-width: 28px;">
+                        <xrmui-icon type="font" [icon]="elm.icon"></xrmui-icon>
+                    </div>
+                }
+                <div class="item">
+                    @if (itemTemplate(); as template) {
+                        <ng-container *ngTemplateOutlet="template; context: { $implicit: elm }"></ng-container>
+                    } @else {
+                        @if (elm == selectall) {
+                            @if (allIsSelected()) {
+                                Remove all
+                            } @else {
+                                Select all
+                            }
+                        } @else {
+                            {{ elm.name }}
+                        }
+                    }
+                </div>
+                @if (isselectable() && !multiselected()) {
+                    <div class="icon" style="min-width: 24px;">
+                        @if (current == elm && elm != setdefaultitem) {
+                            <xrmui-icon type="font" icon="check" inlineStyle="font-size: small"></xrmui-icon>
+                        }
+                    </div>
+                }
+                @if (isselectable() && multiselected() && elm != selectall) {
+                    <div class="icon" style="min-width: 24px;">
+                        @if (isSelected(elm)) {
+                            <xrmui-icon type="font" icon="check_box"></xrmui-icon>
+                        }
+                        @if (!isSelected(elm)) {
+                            <xrmui-icon type="font" icon="check_box_outline_blank"></xrmui-icon>
+                        }
+                    </div>
+                }
+                @if (elm.expandable == true) {
+                <div class="icon expand" (click)="expand($event, elm)">
+                    <xrmui-icon icon="arrow_drop_down" size="24"></xrmui-icon>
+                </div>
+                }
+                @if (elm.completeOnly == true) {
+                <div class="icon complete" (click)="complete($event, elm)">
+                    <xrmui-icon icon="search" size="24"></xrmui-icon>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+</ng-template>
+
+

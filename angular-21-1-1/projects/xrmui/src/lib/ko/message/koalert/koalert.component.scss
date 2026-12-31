@@ -1,0 +1,60 @@
+ko-alert {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transition: opacity 1s;
+    overflow: hidden;
+    border: none;
+}
+
+ko-alert.warning {
+    background-color: #FFF19D;
+    border: none;
+}
+
+ko-alert.success {
+  background-color: #247D2D;
+  color: white;
+  border: none;
+}
+
+ko-alert.danger {
+  background-color: #D12806;
+  color: white;
+  border: none;
+}
+
+
+ko-alert:before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    height: 100%;
+}
+
+ko-alert > div {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 15px;
+  margin-right: 15px;
+  width: calc(100% - 30px);
+}
+
+ko-alert.large > div {
+  font-size: large;
+}
+
+ko-alert > div.left {
+  text-align: left;
+}
+
+ko-alert div.right {
+  text-align: right;
+}
+
+ko-alert div.center {
+  text-align: center;
+}
+

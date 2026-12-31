@@ -1,0 +1,16 @@
+<div class="ko-container">
+  <div class="ko-title">
+    <div style="position: relative; width: 100%">
+      <div style="position: absolute; left: -25px; height: 40px; width: 20px; text-align: center; vertical-align: middle; cursor: pointer" (click)="toggle()">
+        @if (!isExpanded()){<span class="fa fa-angle-up"></span>}
+        @if (isExpanded()){<span class="fa fa-angle-down"></span>}
+      </div>
+    </div>
+    <div (click)="toggle()" style="cursor: pointer"><ng-content select="[ko-title]"></ng-content></div>
+  </div>
+  @if (isExpanded()) {
+  <div class="ko-body">
+    <ng-content select="[ko-body]"></ng-content>
+  </div>
+  }
+</div>

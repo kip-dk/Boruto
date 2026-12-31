@@ -1,0 +1,272 @@
+.bo-columns {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  flex-direction: row;
+
+  .bo-column {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bo-overflow {
+    overflow: auto;
+  }
+
+  .bo-overflow-y {
+    overflow-y: auto;
+  }
+
+  .bo-overflow-x {
+    overflow-x: auto;
+  }
+
+  .bo-auto {
+    flex: 0 0 auto;
+  }
+
+  .bo-fixed {
+    flex: 0 0 var(--bo-fixed-size);
+  }
+
+  .bo-fixed-25 {
+    flex: 0 0 25px;
+  }
+
+  .bo-fixed-50 {
+    flex: 0 0 50px;
+  }
+
+  .bo-fixed-75 {
+    flex: 0 0 75px;
+  }
+
+  .bo-fixed-100 {
+    flex: 0 0 100px;
+  }
+
+  .bo-fixed-125 {
+    flex: 0 0 125px;
+  }
+
+  .bo-fixed-150 {
+    flex: 0 0 150px;
+  }
+
+  .bo-fixed-175 {
+    flex: 0 0 175px;
+  }
+
+  .bo-fixed-200 {
+    flex: 0 0 200px;
+  }
+
+  .bo-fixed-225 {
+    flex: 0 0 225px;
+  }
+
+  .bo-fixed-250 {
+    flex: 0 0 250px;
+  }
+
+  .bo-fixed-275 {
+    flex: 0 0 275px;
+  }
+
+  .bo-fixed-300 {
+    flex: 0 0 300px;
+  }
+}
+
+.bo-rows {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+
+  .bo-row {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bo-overflow {
+    overflow: auto;
+  }
+
+  .bo-overflow-y {
+    overflow-y: auto;
+  }
+
+  .bo-overflow-x {
+    overflow-x: auto;
+  }
+
+  .bo-fixed {
+    flex: 0 0 var(--bo-fixed-size);
+  }
+
+  .bo-auto {
+    flex: 0 0 auto;
+  }
+
+  .bo-fixed-25 {
+    flex: 0 0 25px;
+  }
+
+  .bo-fixed-50 {
+    flex: 0 0 50px;
+  }
+
+  .bo-fixed-75 {
+    flex: 0 0 75px;
+  }
+
+  .bo-fixed-100 {
+    flex: 0 0 100px;
+  }
+
+  .bo-fixed-125 {
+    flex: 0 0 125px;
+  }
+
+  .bo-fixed-150 {
+    flex: 0 0 150px;
+  }
+
+  .bo-fixed-175 {
+    flex: 0 0 175px;
+  }
+
+  .bo-fixed-200 {
+    flex: 0 0 200px;
+  }
+
+  .bo-fixed-225 {
+    flex: 0 0 225px;
+  }
+
+  .bo-fixed-250 {
+    flex: 0 0 250px;
+  }
+
+  .bo-fixed-275 {
+    flex: 0 0 275px;
+  }
+
+  .bo-fixed-300 {
+    flex: 0 0 300px;
+  }
+}
+
+.bo-grid-rows {
+  display: flex;
+  flex-direction: column;
+
+  .bo-row {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bo-overflow {
+    overflow: auto;
+  }
+
+  .bo-overflow-y {
+    overflow-y: auto;
+  }
+
+  .bo-overflow-x {
+    overflow-x: auto;
+  }
+
+  .bo-auto {
+    flex: 0 0 auto;
+  }
+
+  .bo-fixed {
+    flex: 0 0 var(--bo-fixed-size);
+  }
+}
+
+.bo-grid-columns {
+  display: flex;
+  flex-direction: row;
+
+  .bo-column {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bo-overflow {
+    overflow: auto;
+  }
+
+  .bo-overflow-y {
+    overflow-y: auto;
+  }
+
+  .bo-overflow-x {
+    overflow-x: auto;
+  }
+
+  .bo-auto {
+    flex: 0 0 auto;
+  }
+
+  .bo-fixed {
+    flex: 0 0 var(--bo-fixed-size);
+  }
+}
+
+.bo-header {
+  display: flex;
+  align-items: center;
+  background-color: rgb(241, 237, 237);
+  padding-left: 15px;
+  font-size: large;
+  --bo-fixed-size: 40px;
+  &.center {
+    justify-content:center;
+    padding-left: 0;
+  }
+}
+
+.bo-message {
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+  --bo-fixed-size: 40px;
+  &.center {
+    justify-content:center;
+    padding-left: 0;
+  }
+  &.error {
+    color: rgb(207, 53, 53);
+  }
+}
+
+.bo-progress::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 20%;
+  background-color: var(--bo-progress-color, #4280ef);
+  animation: bo-progress 1.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bo-progress {
+  from {
+    left: -20%;
+  }
+  to {
+    left: 100%;
+  }
+}

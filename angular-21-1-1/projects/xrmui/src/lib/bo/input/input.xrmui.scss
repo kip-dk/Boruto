@@ -1,0 +1,370 @@
+.boruto-ui {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.boruto-ui.autocomplete {
+    width: 100%;
+    display: flex;
+    flex-grow: 1;
+}
+
+.boruto-ui div.autocomplete {
+    display: block;
+    box-sizing: border-box;
+    background-color: white;
+    color: black;
+    border: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: lightgray;
+    border-radius: 4px;
+    padding: 5px 5px 5px 5px;
+    max-height: 250px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.boruto-ui  div.autocomplete.nolabel {
+    left: 0;
+}
+
+.boruto-ui  div.autocomplete.shortLabel {
+    left: 124px;
+}
+
+.boruto-ui  div.autocomplete div.element.selectable {
+    cursor: pointer
+}
+
+.boruto-ui div.autocomplete div.element {
+    margin: 5px 5px 5px 5px;
+    padding: 5px 5px 5px 5px;
+    display: flex;
+    border: solid; 
+    border-width: 0 0 1px 0;
+    border-color: lightgray;
+    font-size: 14px;
+    color: gray;
+}
+
+.boruto-ui div.autocomplete div.element.current {
+    border-color: #0f6cbd;
+    color: black;
+}
+
+.boruto-ui div.autocomplete div.element div.item {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+}
+
+.boruto-ui div.label {
+    width: 180px;
+    min-width: 180px;
+    max-height: 180px;
+    height: 32px;
+    line-height: 32px;
+}
+
+.boruto-ui div.label.short {
+    width: 90px;
+    min-width: 90px;
+}
+
+.boruto-ui div.locked {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    height: 32px;
+    line-height: 32px;
+    text-align: right;
+    padding-right: 3px;
+}
+.boruto-ui div.input {
+    flex-grow: 1;
+    height: 32px;
+    line-height: 32px;
+    background-color:   #f5f5f5;
+    border-radius: 3px;
+    margin: 0 0 0 0;
+    padding: 0 0 0 0;
+    border: solid;
+    border-width: 0 0 3px 0;
+    border-color: transparent;
+    &.multi {
+        height: auto;
+        min-height: 32px;
+        line-height: normal;
+    }
+}
+
+.boruto-ui div.input.labelabove {
+    height: 48px;
+    &.multi {
+        height: auto;
+        min-height: 48px;
+        line-height: normal;
+    }
+}
+
+.boruto-ui div.input.labelabove div.label-above {
+    font-size: 12px;
+    line-height: 12px;
+    width: 100%;
+    padding-left: 15px;
+    padding-top: 5px;
+    color: gray;
+}
+
+.boruto-ui div.input.focus.labelabove div.label-above {
+    color: #0f6cbd;
+}
+
+
+.boruto-ui div.input.textarea {
+    height: inherit;
+}
+
+.boruto-ui div.info {
+    width: 30px;
+}
+
+.boruto-ui div textarea {
+    background-color: #f5f5f5;
+    border-radius: 3px;
+    margin: 0 0 0 0;
+    padding: 10px 15px 10px 15px;
+    border: solid;
+    border-width: 0 0 3px 0;
+    border-color: transparent;
+    width: 100%;
+     box-sizing: border-box;
+}
+
+.boruto-ui div.input.focus,
+.boruto-ui div.textarea.focus,
+.boruto-ui div.select.focus {
+    border-color: #0f6cbd;
+}
+
+.boruto-ui div.input.error,
+.boruto-ui div.input.focus.error,
+.boruto-ui div.select.focus.error {
+    border-color: red;
+    color: red;
+}
+
+.boruto-ui input {
+    background-color: transparent;
+    margin: 0 0 0 0;
+    padding: 0 0 0 0;
+    border: none;
+    height: 29px;
+    padding-left: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.boruto-ui input.right,
+.boruto-ui input.number {
+    text-align: right;
+}
+
+.boruto ui-input.left {
+    text-align: left;
+}
+
+.boruto-ui select {
+    background-color: transparent;
+    margin: 0 0 0 0;
+    padding: 0 0 0 0;
+    border: none;
+    height: 29px;
+    padding-left: 15px;
+     width: calc(100% - 10px);
+    box-sizing: border-box;
+}
+
+.boruto-ui input.datepicker {
+     width: calc(100% - 35px);
+}
+
+
+.boruto-ui div.input > div.checkbox {
+    margin-left: 15px;
+    margin-top: 5px;
+}
+
+.boruto-ui div.input.above > div.checkbox {
+    margin-top: 2px;
+}
+
+.boruto-ui input.checkbox {
+    width: 15px;
+    height: 15px; 
+}
+
+.boruto-ui div.input.toolicon input {
+    width: calc(100% - 35px);
+}
+
+@media (prefers-color-scheme: dark) {
+    .boruto-ui input {
+        color: black;
+    }
+
+    .boruto-ui input:disabled {
+        color: #5f615f;
+    }
+}
+
+
+.boruto-ui input.right,
+.boruto-ui input.number {
+    text-align: right;
+    padding-right: 15px;
+    padding-left: 0;
+}
+
+.boruto-ui input.left {
+    text-align: left;
+    padding-left: 15px;
+}
+
+.boruto-ui *:focus {
+    outline: none;
+}
+
+.boruto-ui mat-icon {
+    color: lightgray;
+    font-size: 12px;
+    position: relative;
+    top: 5px;
+    width: 12px;
+}
+
+.boruto-ui .complete mat-icon,
+.boruto-ui .expand mat-icon {
+    width: 24px;
+}
+
+.boruto-ui textarea.noresize {
+     resize: none;
+}
+
+.boruto-ui mat-icon.info {
+    font-size: 30px; 
+    width: 30px; 
+    height: 30px;
+    color: gray;
+}
+
+.boruto-ui mat-icon.info:hover {
+    color: black;
+}
+
+.boruto-ui mat-icon.calendar-icon {
+    font-size: 25px; 
+    width: 25px; 
+    height: 25px; 
+    color: darkgray;
+}   
+
+.boruto-ui mat-icon.toolicon {
+    cursor: pointer;
+    font-size: 25px; 
+    width: 25px; 
+    height: 25px;
+    color: gray;
+}
+
+.boruto-ui mat-icon.dropdown {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    font-size: 25px; 
+    width: 25px; 
+    height: 25px;
+    color: gray;
+    pointer-events: none;
+}
+
+.boruto-ui div.input.labelabove mat-icon.dropdown {
+    top: 12px;
+}
+
+.boruto-ui div.input.labelabove mat-icon.toolicon,
+.boruto-ui div.input.labelabove mat-icon.calendar-icon {
+    position: relative;
+    top: -5px;
+}
+
+
+.boruto-ui select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.boruto-ui button.optionsetbutton  {
+    width: 100%;
+    height: 29px;
+    border: none;
+    box-sizing: border-box;
+    background-color: transparent;
+    text-align: left;
+    padding-left: 15px;
+
+    &.grayed {
+        color: gray;
+    }
+}
+
+.boruto-ui div.multi-select {
+    padding-left: 15px;
+    font-size: small;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 27px
+}
+
+.boruto-ui div.multi-select div.multi-select-item {
+    line-height: 1.2;
+    margin-right: 2px;
+    margin-top: 5px;
+    white-space: nowrap;
+    &.over {
+        padding: 4px 4px 4px 4px;
+        margin-right: 4px;
+        background-color: rgb(216, 216, 216);
+        cursor: pointer;
+    }
+
+    button {
+        margin: 0 0 0 0;
+        padding: 0 0 0 0;
+        border: none;
+        background-color: transparent;
+        height: 100%;
+        cursor: pointer;
+    }
+}
+
+.boruto-ui div.multi-select-input {
+    position: relative;
+    height: 6px;
+}
+
+.boruto-ui div.multi-select-input input {
+    position: absolute;
+    opacity: 0;
+    width: calc(100% + 30px);
+    height: 11px;
+    padding: 0;
+    border: 0;
+}
+
+

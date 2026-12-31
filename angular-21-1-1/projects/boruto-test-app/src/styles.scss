@@ -1,0 +1,65 @@
+@use "@angular/material" as mat;
+@use "../../xrmui/src/styles/index.scss";
+/* You can add global styles to this file, and also import other style files */
+
+@include mat.elevation-classes();
+@include mat.app-background();
+
+
+html {
+    color-scheme: light dark;
+    @include mat.theme((
+      color: mat.$azure-palette,
+      typography: Roboto,
+      density: 0
+    ));
+  }
+  
+  html {
+    height: 100%;
+  --mat-form-field-filled-container-color: white;
+   color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .theme-a.adaptive {
+      background: #775533;
+      color: #ddccbb;
+      outline: 5px dashed black;
+    }
+  }
+  
+  body {
+    background-color: white;
+    color: black;
+    font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    margin: 0 0 0 0;
+    padding: 0 0 0 0;
+    height: 100%;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: black;
+      color: white;
+    }
+  }
+  
+
+.red {
+    background-color: red;
+    color: orange;
+    
+}
+
+.yellow {
+    background-color: yellow;
+    color: orange;
+    
+}
+
+.green {
+    background-color: green;
+    color: white;
+    
+}

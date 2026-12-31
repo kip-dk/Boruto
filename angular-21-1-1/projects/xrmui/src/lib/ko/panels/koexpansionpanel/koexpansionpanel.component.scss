@@ -1,0 +1,26 @@
+ko-expansion-panel {
+  display: block;
+}
+
+ko-expansion-panel .ko-container {
+  width: 100%;
+}
+
+ko-expansion-panel .ko-container .ko-title {
+  margin-left: 20px;
+  margin-right: 20px;
+  height: 40px;
+  border: solid;
+  border-width: 0 0 1px 0;
+  border-color: #a1a7af;
+  line-height: 40px;
+  padding-left: 5px;
+}
+
+ko-expansion-panel .ko-container .ko-body {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
